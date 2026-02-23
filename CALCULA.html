@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+
+        }
+        .but_hub{
+         flex-direction: column;
+        }
+      
+    </style>
+</head>
+<body>
+    <h1>CALCULATOR</h1>
+    <br>
+    <input type="text" placeholder="yaha pr number kou type krdoun aap " id="num1">
+    <br>
+    <br>
+    <input type="text" placeholder="yaha pr number kou type krdoun aap " id="num2">
+    <br>
+    <div class="but_hub">
+    <button onclick="calculator('+')">+</button>
+
+    <button onclick="calculator('-')">-</button>
+    
+    <button onclick="calculator('*')">*</button>
+    
+    <button class="clear" onclick="calculator('/')">/</button>
+     <br>
+     <br>
+
+    
+    
+     </div>
+         <button onclick="clearall()">Clear</button>
+     <br>
+     <div>
+        
+        <div id="error"></div>
+
+    </div>
+    <h1 id="result">result</h1>
+
+   
+
+
+
+                                           
+
+
+<script>
+  let  num1e=document.getElementById("num1")
+  let  num2e=document.getElementById("num2")
+  let  resulte=document.getElementById("result")
+  let  error=document.getElementById("error")
+
+  
+   function calculator(operator){
+
+    let nume1 = parseFloat(num1e.value)
+    let nume2 = parseFloat(num2e.value)
+
+    
+   if(isNaN(nume1) || isNaN(nume2)){
+    resulte.textContent="?"
+    error.textContent="plz yaha pr number karo"
+     return
+   }
+   let answer;
+   switch(operator){
+    case '+':
+      answer = nume1+nume2
+      break;
+    case '-':
+        answer=nume1-nume2
+        break;
+    case '*':
+        answer=nume1*nume2
+        break ;            
+      
+    
+    case '/':
+
+      if(nume2===0){
+        error.innerText="yar aap na yaha pr na number likho wo wala jou divisible hosakhay "
+        resulte=errore;
+        return
+    }        
+        answer=nume1/nume2
+        break;
+    
+
+    default:
+        nume1.innerText="yaha pr aap number likho sir ji plz"
+        nume2.innerText="yaha pr aap number likho sir ji plz"
+    
+   }
+    resulte.textContent=`result ${answer.toFixed(2)}`;
+   }
+   function clearall(){
+    num1e.value=""
+    num2e.value=""
+    resulte.textContent="result"
+    error.textContent=""
+   }
+  
+
+</script>
+</body>
+</html>
